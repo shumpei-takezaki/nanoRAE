@@ -92,3 +92,24 @@ Models with a REPA head (a base head after body block 4) guide themselves; no se
 |---|---|---|---:|---:|---|---:|
 | `stage2/xpred_ig_ditdh_s_h512_ema.pt` | **512-wide head, x-prediction + REPA head, best** | `DiTDH-S-h512-xpred-IG` | 3.0 | **4.70** | [16](experiments/16_internal_guidance.md) | 0.2 GB |
 | `stage2/vpred_ig_ditdh_s_h512_ema.pt` | 512-wide head, velocity prediction + base head | `DiTDH-S-h512-vpred-IG` | 2.5 | 5.45 | [16](experiments/16_internal_guidance.md) | 0.2 GB |
+
+## CIFAR-100
+
+Weights of [experiment 17](experiments/17_cifar100.md), all with the `c100_` prefix. The encoder and the discriminator backbone are
+trained from scratch on CIFAR-100 with nanoDINO; otherwise everything follows the CIFAR-10 recipe. Prepare the data with
+`uv run python scripts/prepare_cifar10.py --dataset cifar100` and run the training / evaluation scripts with `DATA=cifar100`.
+
+| File | Content | Size |
+|---|---|---:|
+| `encoders/c100_encoder_dinov2_vit_tiny4.pt` | DINOv2 ViT-Tiny/4 encoder trained on CIFAR-100 | 22 MB |
+| `encoders/c100_disc_dino_vit_tiny4.pt` | DINO (v1) ViT-Tiny/4 trained on CIFAR-100, frozen backbone of the GAN discriminator (only for training) | 22 MB |
+| `stats/c100_normalization_stats.pt` | latent mean / var of the CIFAR-100 encoder | 0.1 MB |
+| `stats/cifar100_train_fid_stats.npz` | FID reference: Inception statistics of the 50k CIFAR-100 training images | 34 MB |
+| `stats/cifar100_test_fid_stats.npz` | the same for the 10k CIFAR-100 test images (not used here) | 34 MB |
+| `stage1/c100_decoder_vitxl.pt` | ViT-XL decoder, no GAN (test rFID 5.45); config `configs/stage1/pretrained/c100_dinov2_decXL_nogan.yaml` | 1.7 GB |
+| `stage1/c100_decoder_vitxl_gan.pt` | ViT-XL decoder with GAN (test rFID 5.34), used by Stage 2; config `configs/stage1/pretrained/c100_dinov2_decXL_gan_ft.yaml` | 1.7 GB |
+| `stage2/c100_ditdh_s_h512_ema.pt` | DiT<sup>DH</sup>-S with a 512-wide head, FID 10.58 without guidance; config `configs/stage2/sampling/CIFAR100/DiTDH-S-h512_pretrained.yaml` | 0.2 GB |
+| `stage2/c100_xpred_ig_ditdh_s_h512_ema.pt` | 512-wide head, x-prediction + REPA head, FID 6.53 with REPA Guidance (w = 3.0); config `configs/stage2/sampling/CIFAR100/DiTDH-S-h512-xpred-IG_pretrained.yaml` | 0.2 GB |
+
+FIDs are against `cifar100_train_fid_stats.npz` (copy it to `data/cifar100/train_fid_stats.npz` before running
+`prepare_cifar10.py --dataset cifar100` to use the same reference).

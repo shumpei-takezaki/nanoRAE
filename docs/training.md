@@ -31,6 +31,30 @@ you trained yourself, point `pretrained_decoder_path` to its `decoder_ema.pt`.
 Configs for the other decoders (B / L, with and without GAN) are in `configs/stage1/`. The commands for each experiment
 are at the end of its file in [experiments/](README.md).
 
+### CIFAR-100
+
+The same pipeline ([experiment 17](experiments/17_cifar100.md)): prepare the data with `--dataset cifar100`, set `DATA=cifar100` for
+the launch and evaluation scripts (they then read `data/cifar100/`) and use the `c100_` / `CIFAR100/` configs.
+
+```bash
+uv run python scripts/prepare_cifar10.py --dataset cifar100
+export DATA=cifar100
+scripts/train_stage1.sh configs/stage1/training/c100_dinov2_decXL_nogan.yaml c100_dinov2_decXL_nogan
+PYTHONPATH=src uv run python src/extract_decoder.py --config configs/stage1/training/c100_dinov2_decXL_nogan.yaml \
+  --ckpt ckpts/stage1/c100_dinov2_decXL_nogan/checkpoints/ep-last.pt --use-ema --out ckpts/stage1/c100_dinov2_decXL_nogan/decoder_ema.pt
+scripts/train_stage1.sh configs/stage1/training/c100_dinov2_decXL_gan_ft.yaml c100_dinov2_decXL_gan_ft
+PYTHONPATH=src uv run python src/extract_decoder.py --config configs/stage1/training/c100_dinov2_decXL_gan_ft.yaml \
+  --ckpt ckpts/stage1/c100_dinov2_decXL_gan_ft/checkpoints/ep-last.pt --use-ema --out ckpts/stage1/c100_dinov2_decXL_gan_ft/decoder_ema.pt
+SAVE_FOLDER=cifar100_dinov2_r0 uv run torchrun --standalone --nproc_per_node=1 src/calculate_stat.py \
+  --config configs/stage1/pretrained/c100_dinov2_decXL_gan_ft.yaml --data-path data/cifar100/train --sample-dir stats \
+  --image-size 32 --per-proc-batch-size 500 --num-workers 4 --momentum 0.02
+scripts/train_stage2.sh configs/stage2/training/CIFAR100/DiTDH-S-h512_dinov2-r0_decXL-gan.yaml c100_ditdh_s_h512
+scripts/eval_stage2.sh configs/stage2/sampling/CIFAR100/DiTDH-S-h512_dinov2-r0_decXL-gan.yaml c100_ditdh_s_h512_last_w1.0 1.0
+```
+
+The CIFAR-100 Stage 2 configs read the decoder from `ckpts/stage1/c100_dinov2_decXL_gan_ft/decoder_ema.pt` and the statistics from
+`stats/cifar100_dinov2_r0/`, as the CIFAR-10 ones do.
+
 ## Training time
 
 Wall-clock times on one A100-40GB (bf16 unless noted):

@@ -8,7 +8,7 @@ Also the score of Carlini et al., "Extracting Training Data from Diffusion Model
 d1 / (alpha * mean distance to the n = 50 nearest training images), alpha = 0.5. The paper gives no numeric cutoff (an
 "abnormally low" distance with an adaptive threshold); we count score < 1 (d1 below half the mean 50-NN distance) and also
 report the number of distinct training images matched.
-CIFAR-10 test images are scored the same way as a reference for non-memorized data.
+Test images (--test) are scored the same way as a reference for non-memorized data.
 
 Usage: PYTHONPATH=src uv run python scripts/memorization.py --out docs/figures/<exp>/memorization samples/stage2/<name>.npz ...
 Writes <out>.json (per input: memorized fraction, d1 and d1/d2 statistics) and <out>_nn.png (the closest samples and their neighbours).
@@ -58,7 +58,7 @@ def main():
         dk, idx = knn(x, ref, len(train))
         d1, ratio = dk[:, 0], dk[:, 0] / dk[:, 1]
         carlini = d1 / (0.5 * dk.mean(1))
-        name = "CIFAR-10 test (reference)" if f == args.test else Path(f).stem
+        name = f"{Path(args.test).parent.name} test (reference)" if f == args.test else Path(f).stem
         out[name] = dict(n=len(x), memorized_frac=(ratio < 1 / 3).float().mean().item(),
                          ratio_median=ratio.median().item(), ratio_p01=ratio.quantile(0.01).item(),
                          d1_median=d1.median().item(), d1_p01=d1.quantile(0.01).item(),

@@ -1,0 +1,16 @@
+# CIFAR-100 copy of cifar_dinov2_decXL_gan_ft.yaml (2026-11-27).
+# Inference config for the no-GAN ViT-XL Stage 1 decoder (EMA decoder from ckpts/stage1/c100_dinov2_decXL_nogan/ep-last.pt).
+stage_1:
+  target: stage1.RAE
+  params:
+    encoder_cls: 'CifarDinoViT'
+    encoder_config_path: 'unused'
+    encoder_input_size: 32
+    encoder_params:
+      ckpt_path: 'pretrained_models/encoders/c100_encoder_dinov2_vit_tiny4.pt'
+      normalize: true
+    decoder_config_path: 'configs/decoder/ViTXL'
+    decoder_patch_size: 4
+    pretrained_decoder_path: 'pretrained_models/stage1/c100_decoder_vitxl.pt'
+    noise_tau: 0.
+    reshape_to_2d: true

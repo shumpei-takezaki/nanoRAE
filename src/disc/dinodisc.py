@@ -286,12 +286,13 @@ class CifarDINOProxy(nn.Module):
         super().__init__()
         from nanodino.export import load_backbone
 
-        self.vit, _ = load_backbone(ckpt_path)
+        from stage1.encoders.cifar_dino import PIXEL_STATS
+
+        self.vit, meta = load_backbone(ckpt_path)
         self.vit.requires_grad_(False)
         self.embed_dim = self.vit.embed_dim
         self.key_depths = set(d for d in key_depths if d < len(self.vit.blocks))
-        mean = torch.tensor((0.4914, 0.4822, 0.4465))  # CIFAR-10 stats used by nanoDINO
-        std = torch.tensor((0.2470, 0.2435, 0.2616))
+        mean, std = map(torch.tensor, PIXEL_STATS[meta["dataset"]])  # the stats nanoDINO trained with
         self.register_buffer("x_scale", (0.5 / std).reshape(1, 3, 1, 1))
         self.register_buffer("x_shift", ((0.5 - mean) / std).reshape(1, 3, 1, 1))
         self.eval()

@@ -1,0 +1,92 @@
+{
+ "cifar100 test (reference)": {
+  "n": 10000,
+  "memorized_frac": 0.0031999999191612005,
+  "ratio_median": 0.9790006279945374,
+  "ratio_p01": 0.49562835693359375,
+  "d1_median": 9.066361427307129,
+  "d1_p01": 3.8476648330688477,
+  "carlini_frac": 0.018699999898672104,
+  "carlini_unique_train": 184,
+  "carlini_min": 0.0,
+  "carlini_p001": 0.15262064337730408,
+  "carlini_by_threshold": {
+   "0.6": {
+    "frac": 0.0037999998312443495,
+    "unique_train": 38
+   },
+   "0.8": {
+    "frac": 0.008999999612569809,
+    "unique_train": 89
+   },
+   "1.0": {
+    "frac": 0.018699999898672104,
+    "unique_train": 184
+   },
+   "1.2": {
+    "frac": 0.03189999982714653,
+    "unique_train": 308
+   }
+  }
+ },
+ "c100_dinov2_decXL_gan_ft_ema_train": {
+  "n": 50000,
+  "memorized_frac": 0.9914799928665161,
+  "ratio_median": 0.14713984727859497,
+  "ratio_p01": 0.08088457584381104,
+  "d1_median": 1.3112322092056274,
+  "d1_p01": 0.6374707818031311,
+  "carlini_frac": 1.0,
+  "carlini_unique_train": 49983,
+  "carlini_min": 0.07943447679281235,
+  "carlini_p001": 0.1121821478009224,
+  "carlini_by_threshold": {
+   "0.6": {
+    "frac": 0.9994799494743347,
+    "unique_train": 49957
+   },
+   "0.8": {
+    "frac": 1.0,
+    "unique_train": 49983
+   },
+   "1.0": {
+    "frac": 1.0,
+    "unique_train": 49983
+   },
+   "1.2": {
+    "frac": 1.0,
+    "unique_train": 49983
+   }
+  }
+ },
+ "c100_ditdh_s_h512_last_w1.0": {
+  "n": 50000,
+  "memorized_frac": 0.0,
+  "ratio_median": 0.979968786239624,
+  "ratio_p01": 0.8391992449760437,
+  "d1_median": 8.86335277557373,
+  "d1_p01": 4.510151386260986,
+  "carlini_frac": 0.00043999997433274984,
+  "carlini_unique_train": 22,
+  "carlini_min": 0.6528548002243042,
+  "carlini_p001": 1.075648307800293,
+  "carlini_by_threshold": {
+   "0.6": {
+    "frac": 0.0,
+    "unique_train": 0
+   },
+   "0.8": {
+    "frac": 9.999999747378752e-05,
+    "unique_train": 5
+   },
+   "1.0": {
+    "frac": 0.00043999997433274984,
+    "unique_train": 22
+   },
+   "1.2": {
+    "frac": 0.0034799999557435513,
+    "unique_train": 152
+   }
+  }
+ }
+}

@@ -5,6 +5,12 @@ from nanodino.export import load_backbone
 
 from . import register_encoder
 
+# Per-channel pixel mean / std that nanoDINO normalizes with, by the dataset recorded in the checkpoint (configs/*.yaml there)
+PIXEL_STATS = {
+    "cifar10": ((0.4914, 0.4822, 0.4465), (0.2470, 0.2435, 0.2616)),
+    "cifar100": ((0.5071, 0.4865, 0.4409), (0.2673, 0.2564, 0.2762)),
+}
+
 
 @register_encoder()
 class CifarDinoViT(nn.Module):
@@ -16,12 +22,10 @@ class CifarDinoViT(nn.Module):
     ``DINOv2MultiLayerSimpleAddEncoder`` (https://github.com/nanovisionx/RAEv2, CC BY-NC 4.0); None = last block only.
     """
 
-    image_mean = (0.4914, 0.4822, 0.4465)  # CIFAR-10 stats used by nanoDINO
-    image_std = (0.2470, 0.2435, 0.2616)
-
     def __init__(self, ckpt_path: str, normalize: bool = True, layers: list[int] | None = None):
         super().__init__()
         self.encoder, self.meta = load_backbone(ckpt_path)
+        self.image_mean, self.image_std = PIXEL_STATS[self.meta["dataset"]]  # the stats nanoDINO trained with
         if normalize:
             self.encoder.norm = nn.LayerNorm(self.encoder.embed_dim, eps=self.encoder.norm.eps, elementwise_affine=False)
         self.encoder.requires_grad_(False)

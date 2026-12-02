@@ -356,7 +356,7 @@ wheels = [
 [[package]]
 name = "nanodino"
 version = "0.2.0"
-source = { git = "https://github.com/shumpei-takezaki/nanoDINO#055ea1975c81b5d89aa272c7b3044b8a0563bac3" }
+source = { git = "https://github.com/shumpei-takezaki/nanoDINO#4c2575654fc38c789e59a3433ae99e0245cd8b5f" }
 dependencies = [
     { name = "numpy" },
     { name = "pyyaml" },

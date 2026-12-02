@@ -1,6 +1,6 @@
 # Experiments
 
-Reproductions of findings from RAE-related papers on CIFAR-10. One file per experiment in `experiments/`, figures and numbers
+Reproductions of findings from RAE-related papers on CIFAR-10 (and CIFAR-100 in [17](experiments/17_cifar100.md)). One file per experiment in `experiments/`, figures and numbers
 in `figures/<experiment>/`. Unless noted, the encoder is the DINOv2 ViT-Tiny/4 from nanoDINO (no registers, frozen) and the
 latent is `[192, 8, 8]`.
 
@@ -25,6 +25,7 @@ ImageNet validation set). "train rFID" is the same on the training set. FID comp
 | 14 | [RJF + AutoGuidance](experiments/14_rjf_autoguidance.md) | RJF, RAE Appendix I | Best so far: LightningDiT-S/1 + RJF + AutoGuidance, FID 6.07 (head 512: 6.31; RFM + AutoGuidance: 6.11). With guidance, a larger output radius R no longer helps |
 | 15 | [RAEv2: x-prediction](experiments/15_x_prediction.md) | RAEv2 (Stage 2) | x-prediction alone does not help on this latent: FID 8.22 vs. 7.94 with velocity prediction |
 | 16 | [RAEv2: base head and internal guidance (REPA Guidance)](experiments/16_internal_guidance.md) | RAEv2 Tables 16-17 | Best so far: FID 4.70 at w = 3.0 (AutoGuidance 6.48, RJF + AutoGuidance 6.07), with a single model. The base head alone hurts (9.66 without guidance). x-prediction beats velocity only with guidance (4.70 vs. 5.45), as in the paper's Table 17 |
+| 17 | [CIFAR-100](experiments/17_cifar100.md) | – | The CIFAR-10 recipe carries over: reconstruction is as good as on CIFAR-10 (test rFID 5.34 vs. 5.71) and FID (50k) is 10.58 without guidance (CIFAR-10: 7.94) and 6.53 with REPA Guidance at w = 3.0 (CIFAR-10: 4.70). No memorization |
 
 Next steps: see the roadmap in the [README](../README.md).
 

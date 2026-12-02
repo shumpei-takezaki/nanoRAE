@@ -1,7 +1,7 @@
-"""Dump CIFAR-10 to ImageFolder PNGs (what the RAE train/eval scripts read).
+"""Dump CIFAR-10 (or CIFAR-100) to ImageFolder PNGs (what the RAE train/eval scripts read).
 
-    uv run python scripts/prepare_cifar10.py   # downloads CIFAR-10 into data/ (cifar-10-batches-py) if missing
-    -> data/cifar10/{train,test}/<class>/<index>.png, {train,test}.npz (uint8, ImageFolder order; reference for
+    uv run python scripts/prepare_cifar10.py [--dataset cifar100]   # downloads the dataset into data/ if missing
+    -> data/<dataset>/{train,test}/<class>/<index>.png, {train,test}.npz (uint8, ImageFolder order; reference for
        reconstruction metrics) and train_fid_stats.npz (Inception mu/sigma of train, the gFID reference; needs a GPU,
        skipped if the file exists, e.g. downloaded from Hugging Face)
 """
@@ -10,15 +10,17 @@ import argparse
 from pathlib import Path
 
 import numpy as np
-from torchvision.datasets import CIFAR10
+from torchvision.datasets import CIFAR10, CIFAR100
 
 p = argparse.ArgumentParser()
-p.add_argument("--src", default="data", help="dir containing (or to download) cifar-10-batches-py")
-p.add_argument("--out", default="data/cifar10")
+p.add_argument("--dataset", default="cifar10", choices=["cifar10", "cifar100"])
+p.add_argument("--src", default="data", help="dir containing (or to download) cifar-10-batches-py / cifar-100-python")
+p.add_argument("--out", help="default: data/<dataset>")
 args = p.parse_args()
+args.out = args.out or f"data/{args.dataset}"
 
 for split in ("train", "test"):
-    ds = CIFAR10(args.src, train=split == "train", download=True)
+    ds = {"cifar10": CIFAR10, "cifar100": CIFAR100}[args.dataset](args.src, train=split == "train", download=True)
     for c in ds.classes:
         (Path(args.out) / split / c).mkdir(parents=True, exist_ok=True)
     for i, (img, y) in enumerate(ds):

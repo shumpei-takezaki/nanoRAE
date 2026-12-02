@@ -11,15 +11,18 @@
 </p>
 
 Small-scale reproductions of [Diffusion Transformers with Representation Autoencoders (RAE)](https://arxiv.org/abs/2510.11690)
-and follow-up work, on one GPU. Currently on CIFAR-10 (more datasets coming), built on the [official implementation](https://github.com/bytetriper/RAE).
+and follow-up work, on one GPU. On CIFAR-10 and CIFAR-100, built on the [official implementation](https://github.com/bytetriper/RAE).
 
-- **Encoder:** a DINOv2 ViT-Tiny/4 (no registers) trained from scratch on CIFAR-10 with
+- **Encoder:** a DINOv2 ViT-Tiny/4 (no registers) trained from scratch on CIFAR-10 (or CIFAR-100) with
   [nanoDINO](https://github.com/shumpei-takezaki/nanoDINO), frozen. Latent: `[192, 8, 8]` (64 tokens of dim 192).
 - **Decoder:** the official ViT decoder (patch 4), trained with L1 + LPIPS (+ GAN) and latent noise augmentation.
-- **Generator:** DiT<sup>DH</sup>-S with a 512-wide DDT head, class-conditional (10 classes).
+- **Generator:** DiT<sup>DH</sup>-S with a 512-wide DDT head, class-conditional.
 
 ## 📰 Updates
 
+- **2026-12-02 (v0.7):** CIFAR-100 ([experiment 17](docs/experiments/17_cifar100.md)): encoder and discriminator backbone trained on
+  CIFAR-100 with nanoDINO, Stage 1 (ViT-XL decoder, with and without GAN), Stage 2 (FID 10.58; 6.53 with REPA Guidance). All weights
+  on Hugging Face. The pixel statistics now follow the dataset recorded in the encoder checkpoint.
 - **2026-11-11 (v0.6):** RAEv2 ([Improved Baselines with Representation Autoencoders](https://arxiv.org/abs/2605.18324)): x-prediction,
   REPA head and REPA Guidance (internal guidance), with x- vs. velocity prediction. Best FID so far: 4.70. The encoder package is now `nanodino`.
 - **2026-11-09 (v0.5):** renamed to nanoRAE; reorganized README and docs (pretrained weights, training, training curves);
@@ -47,10 +50,17 @@ Generation on CIFAR-10 (FID on 50k samples against CIFAR-10 train):
   <br><em>Uncurated samples (seed 0) from the best model above, one class per column.</em>
 </p>
 
+On CIFAR-100 (the same recipe, with the encoder trained on CIFAR-100; FID against CIFAR-100 train):
+
+| Model | Guidance | FID |
+|---|---|---:|
+| DiT<sup>DH</sup>-S, 512-wide head | – | 10.58 |
+| DiT<sup>DH</sup>-S, 512-wide head, x-prediction + REPA head | REPA Guidance | **6.53** |
+
 CFG does not help on this latent, as RAE reports for CFG without a guidance interval. The default decoder (ViT-XL + GAN) reaches rFID 5.71
 on the CIFAR-10 test set.
 
-All 16 experiments, with the paper result each one reproduces, are listed in [docs/README.md](docs/README.md).
+All 17 experiments, with the paper result each one reproduces, are listed in [docs/README.md](docs/README.md).
 
 ## 🗺️ Roadmap
 
@@ -58,7 +68,7 @@ All 16 experiments, with the paper result each one reproduces, are listed in [do
 
 - 🚧 RAEv2: multi-layer representations (Stage 1)
 - 📋 Larger encoder: DINOv2 ViT-B/4
-- 📋 More datasets: CIFAR-100, Tiny ImageNet
+- 📋 More datasets: Tiny ImageNet
 
 ## ⚡ Quick start
 
