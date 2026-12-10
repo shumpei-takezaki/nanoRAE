@@ -20,6 +20,8 @@ and follow-up work, on one GPU. On CIFAR-10 and CIFAR-100, built on the [officia
 
 ## 📰 Updates
 
+- **2026-12-10 (v0.8):** RAEv2 multi-layer encoder output ([experiment 18](docs/experiments/18_multilayer.md)): averaging 4 or 11
+  encoder layers improves reconstruction a lot (test rFID 5.71 → 2.34) and generation a little. Best FID so far: 4.05.
 - **2026-12-02 (v0.7):** CIFAR-100 ([experiment 17](docs/experiments/17_cifar100.md)): encoder and discriminator backbone trained on
   CIFAR-100 with nanoDINO, Stage 1 (ViT-XL decoder, with and without GAN), Stage 2 (FID 10.58; 6.53 with REPA Guidance). All weights
   on Hugging Face. The pixel statistics now follow the dataset recorded in the encoder checkpoint.
@@ -43,11 +45,12 @@ Generation on CIFAR-10 (FID on 50k samples against CIFAR-10 train):
 | DiT<sup>DH</sup>-S, 512-wide head (default) | – | 7.94 |
 | DiT<sup>DH</sup>-S, 512-wide head | AutoGuidance | 6.48 |
 | LightningDiT-S/1 + RJF | AutoGuidance | 6.07 |
-| DiT<sup>DH</sup>-S, 512-wide head, x-prediction + REPA head | REPA Guidance | **4.70** |
+| DiT<sup>DH</sup>-S, 512-wide head, x-prediction + REPA head | REPA Guidance | 4.70 |
+| the same on an 11-layer encoder output (RAEv2) | REPA Guidance | **4.05** |
 
 <p align="center">
   <img src="docs/figures/samples.png" width="100%" alt="Uncurated CIFAR-10 samples, one class per column">
-  <br><em>Uncurated samples (seed 0) from the best model above, one class per column.</em>
+  <br><em>Uncurated samples (seed 0) from the 4.70 model above (last-layer latent), one class per column.</em>
 </p>
 
 On CIFAR-100 (the same recipe, with the encoder trained on CIFAR-100; FID against CIFAR-100 train):
@@ -60,13 +63,12 @@ On CIFAR-100 (the same recipe, with the encoder trained on CIFAR-100; FID agains
 CFG does not help on this latent, as RAE reports for CFG without a guidance interval. The default decoder (ViT-XL + GAN) reaches rFID 5.71
 on the CIFAR-10 test set.
 
-All 17 experiments, with the paper result each one reproduces, are listed in [docs/README.md](docs/README.md).
+All 18 experiments, with the paper result each one reproduces, are listed in [docs/README.md](docs/README.md).
 
 ## 🗺️ Roadmap
 
 🚧 in progress · 📋 planned
 
-- 🚧 RAEv2: multi-layer representations (Stage 1)
 - 📋 Larger encoder: DINOv2 ViT-B/4
 - 📋 More datasets: Tiny ImageNet
 
@@ -78,12 +80,12 @@ uv sync                                      # Python 3.12; pulls nanoDINO (enco
 uv run python scripts/prepare_cifar10.py     # downloads CIFAR-10 to data/; writes PNGs, {train,test}.npz and train FID stats (GPU)
 ```
 
-Sample from the best model with the released weights (about 1.8 GB):
+Sample from the best model (11-layer encoder output, REPA Guidance) with the released weights (about 1.8 GB):
 
 ```bash
 uv run hf download shumpei777/nanoRAE --local-dir pretrained_models \
-  --include stage2/xpred_ig_ditdh_s_h512_ema.pt stage1/decoder_vitxl_gan.pt encoders/encoder_dinov2_vit_tiny4.pt stats/normalization_stats.pt
-PYTHONPATH=src uv run python src/sample.py --config configs/stage2/sampling/CIFAR10/DiTDH-S-h512-xpred-IG_pretrained.yaml   # -> sample.png, one per class
+  --include stage2/xpred_ig_ditdh_s_h512_k11_ema.pt stage1/decoder_vitxl_gan_k11.pt encoders/encoder_dinov2_vit_tiny4.pt stats/normalization_stats_k11.pt
+PYTHONPATH=src uv run python src/sample.py --config configs/stage2/sampling/CIFAR10/DiTDH-S-h512-xpred-IG-K11_pretrained.yaml   # -> sample.png, one per class
 ```
 
 `prepare_cifar10.py` is only needed for training and evaluation, not for sampling.

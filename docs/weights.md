@@ -20,6 +20,7 @@ Only inference weights (EMA) are released; training checkpoints are not.
 | `encoders/encoder_dinov2_vit_tiny4.pt` | DINOv2 ViT-Tiny/4 encoder (EMA teacher) | 22 MB |
 | `encoders/encoder_dinov2_vit_s4.pt` | DINOv2 ViT-S/4 encoder (experiment 04) | 85 MB |
 | `stats/normalization_stats.pt` | per-channel, per-position latent mean / var of the Tiny encoder (train, with flips) | 0.1 MB |
+| `stats/normalization_stats_k4.pt`, `stats/normalization_stats_k11.pt` | the same for the 4- and 11-layer encoder outputs (experiment 18) | 0.1 MB each |
 | `stats/cifar10_train_fid_stats.npz` | FID reference: Inception mean / covariance of the 50k CIFAR-10 training images (torch-fidelity `inception-v3-compat`, 2048-d) | 34 MB |
 | `stats/cifar10_test_fid_stats.npz` | the same for the 10k CIFAR-10 test images (not used here; for comparisons against test) | 34 MB |
 | `encoders/disc_dino_vit_tiny4.pt` | DINO (v1) ViT-Tiny/4, frozen backbone of the GAN discriminator (only for training) | 22 MB |
@@ -47,6 +48,8 @@ EMA weights; inference configs in `configs/stage1/pretrained/`. rFID on the CIFA
 | `stage1/decoder_vitxl.pt` | Tiny | ViT-XL | no | yes | 5.25 | [01](experiments/01_stage1_decoder_capacity.md) | 1.7 GB |
 | `stage1/decoder_vitxl_gan.pt` | Tiny | ViT-XL | yes | yes | 5.71 | [01](experiments/01_stage1_decoder_capacity.md), used by Stage 2 | 1.7 GB |
 | `stage1/decoder_vitxl_gan_nonoise.pt` | Tiny | ViT-XL | yes | no | 4.22 | [08](experiments/08_decoder_noise.md) | 1.7 GB |
+| `stage1/decoder_vitxl_gan_k4.pt` | Tiny, 4 layers | ViT-XL | yes | yes | 3.89 | [18](experiments/18_multilayer.md) | 1.7 GB |
+| `stage1/decoder_vitxl_gan_k11.pt` | Tiny, 11 layers | ViT-XL | yes | yes | 2.34 | [18](experiments/18_multilayer.md) | 1.7 GB |
 | `stage1/decoder_vitxl_s4.pt` | S | ViT-XL | no | yes | 3.97 | [04](experiments/04_encoder_capacity.md) | 1.7 GB |
 | `stage1/decoder_vitxl_gan_s4.pt` | S | ViT-XL | yes | yes | 3.71 | [04](experiments/04_encoder_capacity.md) | 1.7 GB |
 
@@ -87,10 +90,13 @@ The weak guides are short runs (80 epochs). Download the strong model (above) as
 ## REPA Guidance (internal guidance)
 
 Models with a REPA head (a base head after body block 4) guide themselves; no separate guide is needed. FID on 50k samples at the best scale w.
+The multi-layer models (experiment 18) use their own decoder and statistics (`*_k4` / `*_k11` above) with the same Tiny encoder.
 
 | File | Model | Config `<name>` | w | FID | Experiment | Size |
 |---|---|---|---:|---:|---|---:|
-| `stage2/xpred_ig_ditdh_s_h512_ema.pt` | **512-wide head, x-prediction + REPA head, best** | `DiTDH-S-h512-xpred-IG` | 3.0 | **4.70** | [16](experiments/16_internal_guidance.md) | 0.2 GB |
+| `stage2/xpred_ig_ditdh_s_h512_k11_ema.pt` | **the same on the 11-layer encoder output, best** | `DiTDH-S-h512-xpred-IG-K11` | 2.5 | **4.05** | [18](experiments/18_multilayer.md) | 0.2 GB |
+| `stage2/xpred_ig_ditdh_s_h512_k4_ema.pt` | the same on the 4-layer encoder output | `DiTDH-S-h512-xpred-IG-K4` | 3.0 | 4.23 | [18](experiments/18_multilayer.md) | 0.2 GB |
+| `stage2/xpred_ig_ditdh_s_h512_ema.pt` | 512-wide head, x-prediction + REPA head | `DiTDH-S-h512-xpred-IG` | 3.0 | 4.70 | [16](experiments/16_internal_guidance.md) | 0.2 GB |
 | `stage2/vpred_ig_ditdh_s_h512_ema.pt` | 512-wide head, velocity prediction + base head | `DiTDH-S-h512-vpred-IG` | 2.5 | 5.45 | [16](experiments/16_internal_guidance.md) | 0.2 GB |
 
 ## CIFAR-100

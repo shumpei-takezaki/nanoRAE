@@ -1,0 +1,182 @@
+{
+ "cifar10 test (reference)": {
+  "n": 10000,
+  "memorized_frac": 0.0018999999156221747,
+  "ratio_median": 0.9803943634033203,
+  "ratio_p01": 0.5399234294891357,
+  "d1_median": 9.105782508850098,
+  "d1_p01": 4.010927677154541,
+  "carlini_frac": 0.01489999983459711,
+  "carlini_unique_train": 149,
+  "carlini_min": 0.03785973787307739,
+  "carlini_p001": 0.5065083503723145,
+  "carlini_by_threshold": {
+   "0.6": {
+    "frac": 0.0018999999156221747,
+    "unique_train": 19
+   },
+   "0.8": {
+    "frac": 0.006099999882280827,
+    "unique_train": 61
+   },
+   "1.0": {
+    "frac": 0.01489999983459711,
+    "unique_train": 149
+   },
+   "1.2": {
+    "frac": 0.023899998515844345,
+    "unique_train": 237
+   }
+  }
+ },
+ "dinov2_decXL_gan_ft_ema_train": {
+  "n": 50000,
+  "memorized_frac": 0.9898599982261658,
+  "ratio_median": 0.15886929631233215,
+  "ratio_p01": 0.09266834706068039,
+  "d1_median": 1.4412527084350586,
+  "d1_p01": 0.7425122857093811,
+  "carlini_frac": 1.0,
+  "carlini_unique_train": 50000,
+  "carlini_min": 0.093453548848629,
+  "carlini_p001": 0.12939654290676117,
+  "carlini_by_threshold": {
+   "0.6": {
+    "frac": 0.999239981174469,
+    "unique_train": 49962
+   },
+   "0.8": {
+    "frac": 1.0,
+    "unique_train": 50000
+   },
+   "1.0": {
+    "frac": 1.0,
+    "unique_train": 50000
+   },
+   "1.2": {
+    "frac": 1.0,
+    "unique_train": 50000
+   }
+  }
+ },
+ "xpred_ig_ditdh_s_h512_k4_last_w1.0": {
+  "n": 50000,
+  "memorized_frac": 0.0,
+  "ratio_median": 0.9814879298210144,
+  "ratio_p01": 0.8705952763557434,
+  "d1_median": 8.832894325256348,
+  "d1_p01": 4.608022212982178,
+  "carlini_frac": 0.00033999999868683517,
+  "carlini_unique_train": 17,
+  "carlini_min": 0.6799324154853821,
+  "carlini_p001": 1.1738651990890503,
+  "carlini_by_threshold": {
+   "0.6": {
+    "frac": 0.0,
+    "unique_train": 0
+   },
+   "0.8": {
+    "frac": 7.999999797903001e-05,
+    "unique_train": 4
+   },
+   "1.0": {
+    "frac": 0.00033999999868683517,
+    "unique_train": 17
+   },
+   "1.2": {
+    "frac": 0.0010999999940395355,
+    "unique_train": 50
+   }
+  }
+ },
+ "xpred_ig_ditdh_s_h512_k4_last_w3.0": {
+  "n": 50000,
+  "memorized_frac": 0.0,
+  "ratio_median": 0.9816500544548035,
+  "ratio_p01": 0.8406537175178528,
+  "d1_median": 9.23891830444336,
+  "d1_p01": 4.671781063079834,
+  "carlini_frac": 0.002099999925121665,
+  "carlini_unique_train": 71,
+  "carlini_min": 0.4716337025165558,
+  "carlini_p001": 0.8268834948539734,
+  "carlini_by_threshold": {
+   "0.6": {
+    "frac": 0.0001399999891873449,
+    "unique_train": 6
+   },
+   "0.8": {
+    "frac": 0.0009199999622069299,
+    "unique_train": 32
+   },
+   "1.0": {
+    "frac": 0.002099999925121665,
+    "unique_train": 71
+   },
+   "1.2": {
+    "frac": 0.004619999788701534,
+    "unique_train": 165
+   }
+  }
+ },
+ "xpred_ig_ditdh_s_h512_k11_last_w1.0": {
+  "n": 50000,
+  "memorized_frac": 0.0,
+  "ratio_median": 0.9814240336418152,
+  "ratio_p01": 0.8696404695510864,
+  "d1_median": 8.601778984069824,
+  "d1_p01": 4.436039447784424,
+  "carlini_frac": 0.00037999998312443495,
+  "carlini_unique_train": 16,
+  "carlini_min": 0.5959873199462891,
+  "carlini_p001": 1.136033296585083,
+  "carlini_by_threshold": {
+   "0.6": {
+    "frac": 1.9999999494757503e-05,
+    "unique_train": 1
+   },
+   "0.8": {
+    "frac": 0.0001399999891873449,
+    "unique_train": 6
+   },
+   "1.0": {
+    "frac": 0.00037999998312443495,
+    "unique_train": 16
+   },
+   "1.2": {
+    "frac": 0.00139999995008111,
+    "unique_train": 59
+   }
+  }
+ },
+ "xpred_ig_ditdh_s_h512_k11_last_w3.0": {
+  "n": 50000,
+  "memorized_frac": 0.0,
+  "ratio_median": 0.9819340109825134,
+  "ratio_p01": 0.845584511756897,
+  "d1_median": 9.487560272216797,
+  "d1_p01": 4.532045841217041,
+  "carlini_frac": 0.002300000051036477,
+  "carlini_unique_train": 69,
+  "carlini_min": 0.4924493432044983,
+  "carlini_p001": 0.8204876184463501,
+  "carlini_by_threshold": {
+   "0.6": {
+    "frac": 0.00011999999696854502,
+    "unique_train": 5
+   },
+   "0.8": {
+    "frac": 0.0007999999797903001,
+    "unique_train": 27
+   },
+   "1.0": {
+    "frac": 0.002300000051036477,
+    "unique_train": 69
+   },
+   "1.2": {
+    "frac": 0.005239999853074551,
+    "unique_train": 165
+   }
+  }
+ }
+}
